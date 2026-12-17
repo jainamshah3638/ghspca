@@ -15,6 +15,15 @@ export const Route = createFileRoute("/blog/$slug")({
         { property: "og:title", content: post ? post.title : "GHSPCA Blog" },
         { property: "og:description", content: post ? post.excerpt : "Read our latest article." },
       ],
+      links: post
+      ? [
+          {
+            rel: "canonical",
+            href: `https://ghspca.org/blog/${encodeURIComponent(post.slug)}`,
+          },
+        ]
+      : [],
+
     };
   },
 });

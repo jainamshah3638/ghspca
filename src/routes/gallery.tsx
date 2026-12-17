@@ -27,6 +27,12 @@ export const Route = createFileRoute("/gallery")({
       { property: "og:title", content: "Real Animal Rescue Cases & Success Stories | GHSPCA" },
       { property: "og:description", content: "Explore real animal rescue stories, injured bird recoveries, emergency operations and rehabilitation efforts by the GHSPCA rescue team." },
     ],
+    links: [
+      {
+        rel: "canonical",
+        href: "https://ghspca.org/gallery",
+      },
+    ],
   }),
 });
 

@@ -28,36 +28,153 @@ import partner4 from "@/assets/partners/org2.jpg";
 import partner5 from "@/assets/partners/org3.png";
 import partner6 from "@/assets/partners/org4.png";
 import partner7 from "@/assets/partners/org6.png";
+import {
+  CompassionateCare,
+  HospitalCare,
+  AmbulanceCare,
+  AnimalRescueCare,
+  VeterinaryCare,
+  WelfareCare,
+  SupportGHSPCA,
+} from "@/components/site/HomepageSeoContent";
+import { HospitalLocation } from "@/components/site/HospitalLocation";
+
+
+const homepageSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["NGO", "Organization"],
+      "@id": "https://ghspca.org/#organization",
+      "name": "Greater Hyderabad Society for Prevention of Cruelty to Animals",
+      "alternateName": "GHSPCA",
+      "url": "https://ghspca.org/",
+      "description": "GHSPCA is an animal welfare NGO established in 2008, dedicated to rescuing, treating and rehabilitating animals and birds. It provides free treatment for stray animals and birds, emergency ambulance services and animal welfare initiatives.",
+      "foundingDate": "2008",
+      "telephone": "+91-93945-78568",
+      "email": "ghspca.hyderabad@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Muslim Jung Bridge, Shakar Bazaar, Afzal Gunj",
+        "addressLocality": "Hyderabad",
+        "addressRegion": "Telangana",
+        "postalCode": "500012",
+        "addressCountry": "IN"
+      },
+      "areaServed": {
+        "@type": "State",
+        "name": "Telangana"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+91-93945-78568",
+        "contactType": "Emergency Animal Rescue",
+        "availableLanguage": [
+          "English",
+          "Hindi",
+          "Telugu"
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://ghspca.org/#website",
+      "url": "https://ghspca.org/",
+      "name": "GHSPCA",
+      "description": "Greater Hyderabad Society for Prevention of Cruelty to Animals - Animal Rescue, Hospital and Welfare Services.",
+      "publisher": {
+        "@id": "https://ghspca.org/#organization"
+      },
+      "inLanguage": "en-IN"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://ghspca.org/#webpage",
+      "url": "https://ghspca.org/",
+      "name": "GHSPCA | Animal Rescue NGO & Stray Animal Care in Hyderabad",
+      "isPartOf": {
+        "@id": "https://ghspca.org/#website"
+      },
+      "about": {
+        "@id": "https://ghspca.org/#organization"
+      },
+      "publisher": {
+        "@id": "https://ghspca.org/#organization"
+      },
+      "inLanguage": "en-IN"
+    }
+  ]
+};
+
 
 export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
     meta: [
-      { title: "GHSPCA | Animal Rescue NGO & Stray Animal Care in Hyderabad" },
-      { name: "description", content: "GHSPCA is an animal welfare NGO in Hyderabad providing 24/7 rescue services and free treatment for stray animals and birds. Every life deserves care." },
-      { property: "og:title", content: "GHSPCA | Animal Rescue NGO & Stray Animal Care in Hyderabad" },
-      { property: "og:description", content: "GHSPCA is an animal welfare NGO in Hyderabad providing 24/7 rescue services and free treatment for stray animals and birds. Every life deserves care." },
-      { property: "og:type", content: "website" },
+      {
+        title: "GHSPCA | Animal Rescue NGO & Stray Animal Care in Hyderabad",
+      },
+      {
+        name: "description",
+        content:
+          "GHSPCA is an animal welfare NGO in Hyderabad providing 24/7 rescue services and free treatment for stray animals and birds. Every life deserves care.",
+      },
+      {
+        property: "og:title",
+        content:
+          "GHSPCA | Animal Rescue NGO & Stray Animal Care in Hyderabad",
+      },
+      {
+        property: "og:description",
+        content:
+          "GHSPCA is an animal welfare NGO in Hyderabad providing 24/7 rescue services and free treatment for stray animals and birds. Every life deserves care.",
+      },
+      {
+        property: "og:type",
+        content: "website",
+      },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+
+    links: [
+      {
+        rel: "canonical",
+        href: "https://ghspca.org/",
+      },
+    ],
+
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(homepageSchema),
+      },
+    ],
   }),
 });
+
 
 function Index() {
   return (
     <PageLayout>
       <HeroSlider />
+      <CompassionateCare />
       <AboutPreview />
+      <HospitalCare />
       <DomesticAnimals />
       <WildAnimals />
+      <AnimalRescueCare />
       <MissionStats />
+      <AmbulanceCare />
       <ContributeWays />
+      <SupportGHSPCA />
       <HomelessBanner />
       <Welfare />
+      <WelfareCare />
       <ContributeFor />
+      <VeterinaryCare />
       <MissionGoals />
       <Testimonials />
       <Partners />
+      <HospitalLocation />
     </PageLayout>
   );
 }
@@ -70,6 +187,7 @@ const slides = [
     title: "Every life is worth saving.",
     desc: "Since 2008, GHSPCA has rescued, rehabilitated and released over 61,000 animals and birds across India — free of cost.",
     duration: 7000,
+    hideText: false,
   },
   {
     img: ambulance,
@@ -77,6 +195,7 @@ const slides = [
     title: "One call away. Anywhere. Anytime.",
     desc: "Our trained team responds to injured, trapped and abandoned animals — round the clock, all year round.",
     duration: 7000,
+    hideText: false,
   },
   {
     img: multiSpeciality,
@@ -84,6 +203,7 @@ const slides = [
     title: "Free Stray Animal Treatment.",
     desc: '100% of your donation goes into food, medicine, surgery and ambulance fuel.',
     duration: 15000, // 15 seconds for Slide 3
+    hideText: false,
   },
 ];
 
@@ -130,9 +250,13 @@ function HeroSlider() {
                 <span className="inline-flex items-center gap-2 rounded-full bg-background/15 backdrop-blur px-4 py-1.5 text-xs font-medium uppercase tracking-[0.2em]">
                   <span className="h-1.5 w-1.5 rounded-full bg-primary-glow animate-pulse" /> {s.eyebrow}
                 </span>
-                <h1 className="mt-6 text-5xl md:text-7xl font-semibold leading-[1.05] text-balance">
-                  {s.title}                  
+                <h1 className="mt-6 text-4xl sm:text-5xl md:text-7xl font-semibold leading-[1.05] text-balance">
+                  Animal Rescue NGO in Hyderabad – GHSPCA
                 </h1>
+
+                <p className="mt-4 text-lg md:text-xl font-semibold text-background">
+                  {s.title}
+                </p>
                 <p className="mt-6 text-lg md:text-xl text-background/85 max-w-xl text-balance">{s.desc}</p>
                 <div className="mt-10 flex flex-wrap gap-3">
                   <Link to="/donate" className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-base font-semibold text-primary-foreground shadow-elegant hover:bg-primary/90 transition-all">

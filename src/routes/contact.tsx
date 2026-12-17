@@ -3,6 +3,7 @@ import { useState } from "react";
 import { MapPin, Mail, Phone, Send, ArrowUpRight } from "lucide-react";
 import { PageLayout, PageHero } from "@/components/site/PageLayout";
 import { Reveal } from "@/components/site/Reveal";
+import { HospitalLocation } from "@/components/site/HospitalLocation";
 
 const WhatsAppIcon = ({ className }: { className?: string }) => (
   <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -170,6 +171,7 @@ function ContactPage() {
           </Reveal>
         </div>
       </section>
+      <HospitalLocation />
     </PageLayout>
   );
 }

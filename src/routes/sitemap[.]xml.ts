@@ -1,30 +1,55 @@
+
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
+import { blogs } from "@/lib/blogs";
 
-const BASE_URL = "";
+const BASE_URL = "https://ghspca.org";
+
+const staticPaths = [
+  "/",
+  "/about",
+  "/hospital",
+  "/impact",
+  "/causes",
+  "/gallery",
+  "/blog",
+  "/donate",
+  "/contact",
+  "/privacy",
+  "/terms",
+];
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
-      GET: async () => {
-        const blogPaths = [
-          "/blog",
-          "/blog/5-simple-ways-you-can-help-stray-animals",
-          "/blog/protecting-our-avian-friends-from-kite-strings",
-          "/blog/behind-the-scenes-a-day-in-the-life-of-spca-rescue",
-          "/blog/why-adopting-an-indie-animal-will-change-your-life",
-          "/blog/the-truth-about-street-dog-populations-abc-vaccinations"
+      GET: () => {
+        const paths = [
+          ...new Set([
+            ...staticPaths,
+            ...blogs.map(
+              ({ slug }) => `/blog/${encodeURIComponent(slug)}`
+            ),
+          ]),
         ];
-        const paths = ["/", "/about", "/hospital", "/impact", "/causes", "/donate", "/contact", ...blogPaths];
+
         const urls = paths
           .map(
-            (p) =>
-              `  <url><loc>${BASE_URL}${p}</loc><changefreq>weekly</changefreq></url>`,
+            (path) => `  <url>
+    <loc>${BASE_URL}${path}</loc>
+  </url>`
           )
           .join("\n");
-        const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>`;
+
+        const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls}
+</urlset>`;
+
         return new Response(xml, {
-          headers: { "Content-Type": "application/xml", "Cache-Control": "public, max-age=3600" },
+          headers: {
+            "Content-Type": "application/xml; charset=utf-8",
+            "Cache-Control": "public, max-age=3600",
+          },
         });
       },
     },
